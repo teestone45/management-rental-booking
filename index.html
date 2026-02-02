@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Vacation Rental | Book Direct & Save</title>
+    <meta name="description" content="Book this luxury vacation rental directly and save 15% on platform fees. Instant confirmation, secure payment.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-home me-2"></i>VacationStay
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#highlights">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-slider">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1570129477492-45a003537e1f?w=1200&h=800&fit=crop');">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop');">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1475855581917-7c46e893bb60?w=1200&h=800&fit=crop');">
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="container">
+                <div class="row align-items-center h-100">
+                    <div class="col-lg-8">
+                        <h1 class="hero-title mb-3">Luxury Beachfront Villa</h1>
+                        <p class="hero-subtitle mb-5">Experience paradise. Book direct and save 15% on platform fees.</p>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary btn-lg me-3" onclick="document.querySelector('.booking-widget').scrollIntoView({ behavior: 'smooth' })">
+                                <i class="fas fa-calendar-alt me-2"></i>Book Now
+                            </button>
+                            <button class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-phone me-2"></i>Call Owner
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Navigation Dots -->
+        <div class="hero-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+    </section>
+
+    <!-- Sticky Booking Bar -->
+    <div class="sticky-booking-bar">
+        <div class="container">
+            <div class="booking-bar-content">
+                <div>
+                    <span class="price-label">From</span>
+                    <span class="price-value">$249<small>/night</small></span>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="document.querySelector('.booking-widget').scrollIntoView({ behavior: 'smooth' })">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Widget Section -->
+    <section class="booking-widget-section">
+        <div class="container">
+            <div class="booking-widget">
+                <h3 class="booking-title">Reserve Your Stay</h3>
+                <p class="booking-subtitle">Direct booking - No platform fees</p>
+                
+                <div class="booking-steps">
+                    <span class="step active">1. Dates</span>
+                    <span class="step">2. Guests</span>
+                    <span class="step">3. Confirm</span>
+                </div>
+                
+                <form id="booking-form">
+                    <div class="row g-3">
+                        <!-- Date Range Picker -->
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <label for="date-range" class="form-label">Check-in / Check-out</label>
+                                <input type="text" id="date-range" class="form-control" placeholder="Select dates" readonly>
+                            </div>
+                        </div>
+                        
+                        <!-- Guest Selector -->
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <label for="guest-count" class="form-label">Guests</label>
+                                <div class="guest-selector">
+                                    <button type="button" class="guest-btn minus" onclick="updateGuests(-1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span id="guest-count">2</span>
+                                    <button type="button" class="guest-btn plus" onclick="updateGuests(1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Search Button -->
+                        <div class="col-md-4">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100 h-100">
+                                <i class="fas fa-search me-2"></i>Check Availability
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Instant Quote Display -->
+                    <div class="quote-display mt-4">
+                        <div class="price-breakdown">
+                            <div class="breakdown-item">
+                                <span>$249 × <span id="nights-display">4</span> nights</span>
+                                <span id="subtotal">$996</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Cleaning fee</span>
+                                <span>$75</span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="total">
+                            <strong>Total</strong>
+                            <strong class="total-price" id="total-price">$1,096</strong>
+                        </div>
+                        <small class="saving-text">
+                            <i class="fas fa-leaf"></i> Save $150 vs. booking platforms
+                        </small>
+                        
+                        <button type="submit" class="book-now-btn w-100 mt-3">
+                            <i class="fas fa-lock me-2"></i> Book Securely
+                        </button>
+                        <p class="secure-text text-center mt-2">
+                            <i class="fas fa-shield-alt me-1"></i> Secure payment · No booking fees
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Highlights Section -->
+    <section id="highlights" class="highlights-section py-5">
+        <div class="container">
+            <h2 class="section-title">Why Book Direct?</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h4>Self Check-in</h4>
+                        <p>Easy keyless entry. Access your rental anytime.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h4>Fast WiFi</h4>
+                        <p>High-speed internet (500 Mbps) throughout.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-broom"></i>
+                        </div>
+                        <h4>Professional Cleaning</h4>
+                        <p>Pristine condition. Cleaned before each arrival.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h4>Full Kitchen</h4>
+                        <p>Complete cookware and appliances included.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h4>Parking</h4>
+                        <p>Free parking for 2 vehicles on property.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <h4>Pet-Friendly</h4>
+                        <p>Up to 2 pets welcome (small fee applies).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section id="gallery" class="gallery-section py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Photo Gallery</h2>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1570129477492-45a003537e1f?w=400&h=300&fit=crop" alt="Exterior" class="gallery-img" data-category="exterior">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=300&fit=crop" alt="Living Room" class="gallery-img" data-category="interior">
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&h=300&fit=crop" alt="Kitchen" class="gallery-img" data-category="interior">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&h=300&fit=crop" alt="Bedroom" class="gallery-img" data-category="interior">
+                <img src="https://images.unsplash.com/photo-1552992853-20b4f3da7b63?w=400&h=300&fit=crop" alt="Amenities" class="gallery-img" data-category="amenities">
+                <img src="https://images.unsplash.com/photo-1475855581917-7c46e893bb60?w=400&h=300&fit=crop" alt="View" class="gallery-img" data-category="exterior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="amenities-section py-5">
+        <div class="container">
+            <h2 class="section-title">Amenities</h2>
+            <div class="row g-4">
+                <!-- Essentials -->
+                <div class="col-md-6">
+                    <div class="amenity-card">
+                        <h4 class="amenity-title">
+                            <i class="fas fa-home me-2"></i>Essentials
+                            <i class="fas fa-chevron-down float-end"></i>
+                        </h4>
+                        <div class="amenity-list">
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Air conditioning
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Heating
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Washer & dryer
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Sheets & towels
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kitchen -->
+                <div class="col-md-6">
+                    <div class="amenity-card">
+                        <h4 class="amenity-title">
+                            <i class="fas fa-kitchen-set me-2"></i>Kitchen
+                            <i class="fas fa-chevron-down float-end"></i>
+                        </h4>
+                        <div class="amenity-list">
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Full kitchen
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Refrigerator
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Dishwasher
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Oven & stove
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entertainment -->
+                <div class="col-md-6">
+                    <div class="amenity-card">
+                        <h4 class="amenity-title">
+                            <i class="fas fa-tv me-2"></i>Entertainment
+                            <i class="fas fa-chevron-down float-end"></i>
+                        </h4>
+                        <div class="amenity-list">
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Smart TV
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Streaming services
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Board games
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Sound system
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety -->
+                <div class="col-md-6">
+                    <div class="amenity-card">
+                        <h4 class="amenity-title">
+                            <i class="fas fa-shield-alt me-2"></i>Safety
+                            <i class="fas fa-chevron-down float-end"></i>
+                        </h4>
+                        <div class="amenity-list">
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> First aid kit
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Smoke detector
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Security cameras
+                            </div>
+                            <div class="amenity-item">
+                                <i class="fas fa-check"></i> Lockbox
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability Calendar Section -->
+    <section class="calendar-section py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Availability</h2>
+            <div class="calendar-container">
+                <div id="calendar-placeholder" class="text-center">
+                    <p>Calendar view coming soon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews-section py-5">
+        <div class="container">
+            <h2 class="section-title">Guest Reviews</h2>
+            <div class="reviews-carousel">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Absolutely stunning property! The view is breathtaking and the owner was incredibly responsive. Definitely coming back!"</p>
+                    <p class="review-author">
+                        <strong>Sarah M.</strong> 
+                        <span class="badge bg-success">Verified Guest</span>
+                    </p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Best vacation spot we've found. Everything is clean, modern, and well-maintained. The direct booking saved us money!"</p>
+                    <p class="review-author">
+                        <strong>John D.</strong> 
+                        <span class="badge bg-success">Verified Guest</span>
+                    </p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Perfect location, perfect home. Our family had the best time here. Highly recommend to anyone looking for a vacation rental!"</p>
+                    <p class="review-author">
+                        <strong>Emma L.</strong> 
+                        <span class="badge bg-success">Verified Guest</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Guide Section -->
+    <section class="local-guide-section py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Local Guide</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div id="map-placeholder" class="map-placeholder">
+                        <i class="fas fa-map-location-dot"></i>
+                        <p>Interactive map with local attractions</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="local-tips">
+                        <h4>Host's Local Secrets</h4>
+                        <ul class="tips-list">
+                            <li><strong>Best Coffee:</strong> Visit "Coastal Brew" 2 blocks away for amazing artisan coffee</li>
+                            <li><strong>Fine Dining:</strong> "The Oceanview" offers sunset dinners with spectacular views</li>
+                            <li><strong>Beach Activity:</strong> Sunset beach walk at 6 PM for best lighting</li>
+                            <li><strong>Grocery:</strong> Fresh market on Thursdays at farmers market downtown</li>
+                            <li><strong>Transportation:</strong> Uber is reliable; bike rentals available at corner shop</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h3>Get in Touch</h3>
+                    <form id="contact-form" class="contact-form">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="col-md-6">
+                    <h3>Host Information</h3>
+                    <div class="host-info">
+                        <div class="info-item mb-3">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Response Time</strong>
+                                <p>Responds within 1 hour (usually faster!)</p>
+                            </div>
+                        </div>
+                        <div class="info-item mb-3">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                <p>(555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="info-item mb-3">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>owner@vacationstay.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item mb-3">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <p>+1 (555) 987-6543</p>
+                            </div>
+                        </div>
+                        <div class="contact-links mt-4">
+                            <p><strong>Verified On:</strong></p>
+                            <a href="#" class="me-2"><i class="fab fa-airbnb"></i> Airbnb</a>
+                            <a href="#"><i class="fab fa-tripadvisor"></i> VRBO</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4 bg-dark text-white">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <h5>About</h5>
+                    <p>Direct booking platform for vacation rentals with zero platform fees.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#highlights">Features</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Policies</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">House Rules</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2024 VacationStay. All rights reserved. | Secure booking platform</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>Booking Confirmed!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Your reservation has been confirmed.</p>
+                    <div class="confirmation-details">
+                        <p><strong>Confirmation #:</strong> <span id="conf-number"></span></p>
+                        <p><strong>Check-in:</strong> <span id="conf-checkin"></span></p>
+                        <p><strong>Check-out:</strong> <span id="conf-checkout"></span></p>
+                        <p><strong>Total:</strong> <span id="conf-total"></span></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Download Confirmation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="script.js"></script>
+</body>
+</html>
